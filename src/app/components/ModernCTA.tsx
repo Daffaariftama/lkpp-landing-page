@@ -11,40 +11,36 @@ export default function ModernCTA() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="flex flex-col sm:flex-row gap-4 justify-center items-stretch"
+      className="flex flex-col sm:flex-row gap-3 justify-center items-stretch w-full max-w-2xl mx-auto"
     >
       <motion.a
-        href="mailto:hukum-pbj@instansi.go.id"
-        className="group bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-2xl text-lg font-black flex items-center justify-center space-x-3 hover:shadow-2xl transition-all duration-300 shadow-lg relative overflow-hidden flex-1 min-w-[200px]"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
+        href="mailto:layanan@lkpp.go.id"
+        className="group bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3.5 rounded-xl text-base font-bold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300 shadow-md flex-1 min-w-[140px]"
+        whileHover={{ scale: 1.02, y: -1 }}
+        whileTap={{ scale: 0.98 }}
       >
-        <Mail className="w-5 h-5" />
-        <span>Email Kami</span>
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          initial={false}
-        />
+        <Mail className="w-4 h-4" />
+        <span className="text-sm sm:text-base">Email Kami</span>
       </motion.a>
       
       <motion.a
-        href="tel:+622112345678"
-        className="group bg-white text-gray-900 border-2 border-gray-200 px-8 py-4 rounded-2xl text-lg font-black flex items-center justify-center space-x-3 hover:border-cyan-500 hover:shadow-2xl transition-all duration-300 shadow-lg relative overflow-hidden flex-1 min-w-[200px]"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
+        href="tel:+622157902323"
+        className="group bg-white text-gray-900 border border-gray-200 px-6 py-3.5 rounded-xl text-base font-bold flex items-center justify-center space-x-2 hover:border-cyan-500 hover:shadow-lg transition-all duration-300 shadow-md flex-1 min-w-[140px]"
+        whileHover={{ scale: 1.02, y: -1 }}
+        whileTap={{ scale: 0.98 }}
       >
-        <Phone className="w-5 h-5" />
-        <span>Telepon</span>
+        <Phone className="w-4 h-4" />
+        <span className="text-sm sm:text-base">Telepon</span>
       </motion.a>
 
       <motion.a
-        href="https://wa.me/622112345678"
-        className="group bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-2xl text-lg font-black flex items-center justify-center space-x-3 hover:shadow-2xl transition-all duration-300 shadow-lg relative overflow-hidden flex-1 min-w-[200px]"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
+        href="https://wa.me/622157902323"
+        className="group bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3.5 rounded-xl text-base font-bold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300 shadow-md flex-1 min-w-[140px]"
+        whileHover={{ scale: 1.02, y: -1 }}
+        whileTap={{ scale: 0.98 }}
       >
-        <MessageCircle className="w-5 h-5" />
-        <span>WhatsApp</span>
+        <MessageCircle className="w-4 h-4" />
+        <span className="text-sm sm:text-base">WhatsApp</span>
       </motion.a>
     </motion.div>
   )

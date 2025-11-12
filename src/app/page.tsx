@@ -1,52 +1,51 @@
-// app/page.tsx (Updated Main Page)
-"use client";
+"use client"
 
-import ModernHeader from "./components/ModernHeader";
-import HeroSection from "./components/HeroSection";
-import AnimatedSection from "./components/AnimatedSection";
-import ModernServiceCard from "./components/ModernServiceCard";
-import StatsSection from "./components/StatsSection";
-import ModernCTA from "./components/ModernCTA";
+// app/page.tsx (Updated Main Page)
 import {
   Award,
-  Shield,
-  Clock,
   CheckCircle,
-  Users,
-  Phone,
+  Clock,
   Mail,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import ServiceCardWithLink from "./components/ServiceCardWithLink";
+  MapPin,
+  Phone,
+  Shield
+} from 'lucide-react'
+import AnimatedSection from './components/AnimatedSection'
+import HeroSection from './components/HeroSection'
+import ModernCTA from './components/ModernCTA'
+import ModernHeader from './components/ModernHeader'
+import ModernServiceCard from './components/ModernServiceCard'
+import StatsSection from './components/StatsSection'
+import { motion } from 'framer-motion'
 
 const services = [
   {
     title: "Pemberi Keterangan Ahli",
-    description: "Memberikan keterangan atau pendapat ahli di bidang hukum pengadaan barang dan jasa kepada instansi pemerintah atau pihak lain yang membutuhkan klarifikasi hukum dalam suatu kasus tertentu.",
+    description: "Layanan pemberian keterangan atau pendapat ahli di bidang hukum pengadaan barang/jasa pemerintah untuk instansi dan pemangku kepentingan.",
     iconName: "Scale" as const,
     slug: "pemberi-keterangan-ahli"
   },
   {
     title: "Pemberian Pendapat Hukum",
-    description: "Memberikan analisis dan rekomendasi hukum tertulis terhadap permasalahan yang dihadapi dalam pelaksanaan kegiatan PBJ agar sesuai dengan peraturan perundang-undangan yang berlaku.",
+    description: "Analisis dan rekomendasi hukum tertulis terhadap permasalahan dalam pelaksanaan pengadaan barang/jasa pemerintah.",
     iconName: "FileText" as const,
     slug: "pemberian-pendapat-hukum"
   },
   {
-    title: "Advisor Hukum",
-    description: "Memberikan pendampingan hukum dalam proses pengadaan mulai dari perencanaan, pelaksanaan, hingga penyelesaian kontrak agar seluruh tahapan berjalan sesuai prinsip keadilan dan kepatuhan hukum.",
+    title: "Pendampingan Hukum",
+    description: "Pendampingan hukum komprehensif dalam seluruh tahapan proses pengadaan barang/jasa pemerintah.",
     iconName: "Users" as const,
     slug: "advisor-hukum"
   },
   {
     title: "Layanan Pengaduan",
-    description: "Menyediakan sarana bagi masyarakat atau pihak terkait untuk menyampaikan laporan atau pengaduan terkait dugaan pelanggaran hukum dalam proses pengadaan barang dan jasa.",
+    description: "Layanan pengaduan masyarakat terkait dugaan pelanggaran hukum dalam proses pengadaan barang/jasa pemerintah.",
     iconName: "MessageSquare" as const,
     slug: "layanan-pengaduan"
   },
   {
-    title: "Penyelesaian Sengketa",
-    description: "Fasilitasi mediasi atau konsultasi hukum dalam menyelesaikan sengketa pengadaan barang dan jasa antara pihak-pihak terkait secara cepat, adil, dan transparan.",
+    title: "Mediasi Sengketa",
+    description: "Fasilitasi mediasi dan konsultasi hukum dalam menyelesaikan sengketa pengadaan barang/jasa pemerintah.",
     iconName: "Handshake" as const,
     slug: "penyelesaian-sengketa"
   }
@@ -56,7 +55,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white overflow-hidden">
       <ModernHeader />
-
+      
       <main className="relative">
         <HeroSection />
 
@@ -64,73 +63,62 @@ export default function Home() {
         <StatsSection />
 
         {/* About Section */}
-        <AnimatedSection
-          id="tentang"
-          className="py-16 lg:py-24 bg-white relative overflow-hidden"
-        >
+        <AnimatedSection id="tentang" className="py-12 lg:py-16 bg-white relative overflow-hidden">
           {/* Background */}
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
           </div>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="container mx-auto px-4 sm:px-6 relative z-10">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 {/* Content */}
-                <div className="space-y-8">
-                  <div className="space-y-6">
-                    <div className="inline-flex items-center space-x-2 bg-cyan-50 rounded-2xl px-6 py-3 border border-cyan-100">
-                      <span className="text-sm font-black text-cyan-600">
-                        TENTANG KAMI
-                      </span>
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <div className="inline-flex items-center space-x-2 bg-cyan-50 rounded-xl px-4 py-2 border border-cyan-100">
+                      <span className="text-sm font-black text-cyan-600">TENTANG KAMI</span>
                     </div>
-
-                    <h2 className="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 leading-tight">
-                      Partner Hukum
+                    
+                    <h2 className="text-2xl lg:text-3xl xl:text-4xl font-black text-gray-900 leading-tight">
+                      Layanan Hukum
                       <span className="block bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-                        PBJ Terpercaya
+                        LKPP
                       </span>
                     </h2>
-
-                    <div className="space-y-4 text-lg text-gray-600 leading-relaxed">
+                    
+                    <div className="space-y-3 text-base text-gray-600 leading-relaxed">
                       <p>
-                        <strong>
-                          Bagian Permasalahan Hukum Pengadaan Barang dan Jasa
-                        </strong>{" "}
-                        berkomitmen untuk memberikan dukungan hukum yang
-                        komprehensif dalam seluruh tahapan pengadaan dengan
-                        standar profesional tertinggi.
+                        <strong>Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah (LKPP)</strong> 
+                        menyediakan layanan hukum profesional untuk mendukung seluruh tahapan 
+                        pengadaan barang/jasa pemerintah.
                       </p>
                       <p>
-                        Dengan tim ahli hukum yang berpengalaman lebih dari 10
-                        tahun, kami memastikan setiap kegiatan PBJ berjalan
-                        sesuai dengan prinsip keadilan, transparansi, dan
-                        kepatuhan terhadap peraturan perundang-undangan.
+                        Dengan tim ahli hukum yang berpengalaman, kami memastikan setiap 
+                        kegiatan pengadaan berjalan sesuai prinsip keadilan, transparansi, 
+                        dan kepatuhan terhadap peraturan perundang-undangan.
                       </p>
                     </div>
 
                     {/* Features List */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {[
                         "Tim ahli hukum berpengalaman",
-                        "Layanan lengkap satu atap",
+                        "Layanan lengkap satu atap", 
                         "Proses transparan dan akuntabel",
-                        "Support 24/7 untuk klien",
-                        "Garansi kepuasan 100%",
-                        "Update regulasi terbaru",
+                        "Support untuk instansi pemerintah",
+                        "Layanan gratis",
+                        "Update regulasi terbaru"
                       ].map((feature, index) => (
                         <motion.div
                           key={feature}
                           initial={{ opacity: 0, x: -20 }}
                           whileInView={{ opacity: 1, x: 0 }}
                           transition={{ delay: index * 0.1 }}
-                          className="flex items-center space-x-3 p-3 bg-gray-50 rounded-xl hover:bg-cyan-50 transition-colors duration-300"
+                          className="flex items-center space-x-2 p-2 bg-gray-50 rounded-lg hover:bg-cyan-50 transition-colors duration-300"
                         >
-                          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                          <span className="font-semibold text-gray-700 text-sm">
-                            {feature}
-                          </span>
+                          <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                          <span className="font-medium text-gray-700 text-sm">{feature}</span>
                         </motion.div>
                       ))}
                     </div>
@@ -139,64 +127,46 @@ export default function Home() {
 
                 {/* Visual */}
                 <div className="relative">
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 4, repeat: Infinity }}
-                  >
-                    <div className="bg-gradient-to-br from-cyan-600 to-blue-600 rounded-3xl p-8 text-white shadow-2xl">
-                      <div className="space-y-6">
-                        {[
-                          {
-                            icon: Award,
-                            title: "Berpengalaman 10+ Tahun",
-                            desc: "Tim ahli dengan track record terbukti",
-                          },
-                          {
-                            icon: Shield,
-                            title: "Legalitas Terjamin",
-                            desc: "Sesuai standar hukum terbaru",
-                          },
-                          {
-                            icon: Clock,
-                            title: "Proses Cepat & Tepat",
-                            desc: "Solusi efisien dan efektif",
-                          },
-                        ].map((item, index) => (
-                          <motion.div
-                            key={item.title}
-                            className="flex items-center space-x-4 p-4 bg-white/10 rounded-2xl backdrop-blur-sm"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ delay: index * 0.1 }}
-                          >
-                            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                              <item.icon className="w-6 h-6" />
-                            </div>
-                            <div>
-                              <h3 className="font-black text-lg">
-                                {item.title}
-                              </h3>
-                              <p className="text-cyan-100 text-sm">
-                                {item.desc}
-                              </p>
-                            </div>
-                          </motion.div>
-                        ))}
-                      </div>
+                  <div className="bg-gradient-to-br from-cyan-600 to-blue-600 rounded-2xl lg:rounded-3xl p-6 text-white shadow-xl">
+                    <div className="space-y-4">
+                      {[
+                        {
+                          icon: Award,
+                          title: "Berpengalaman 10+ Tahun",
+                          desc: "Tim ahli dengan track record terbukti"
+                        },
+                        {
+                          icon: Shield,
+                          title: "Legalitas Terjamin",
+                          desc: "Sesuai standar hukum terbaru"
+                        },
+                        {
+                          icon: Clock,
+                          title: "Proses Cepat & Tepat",
+                          desc: "Solusi efisien dan efektif"
+                        }
+                      ].map((item, index) => (
+                        <motion.div
+                          key={item.title}
+                          className="flex items-center space-x-3 p-3 bg-white/10 rounded-xl backdrop-blur-sm"
+                          whileHover={{ scale: 1.02 }}
+                          transition={{ delay: index * 0.1 }}
+                        >
+                          <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <item.icon className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <h3 className="font-black text-sm lg:text-base">{item.title}</h3>
+                            <p className="text-cyan-100 text-xs lg:text-sm">{item.desc}</p>
+                          </div>
+                        </motion.div>
+                      ))}
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Decorative Elements */}
-                  <motion.div
-                    className="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400/20 rounded-full blur-2xl"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 5, repeat: Infinity }}
-                  />
-                  <motion.div
-                    className="absolute -bottom-6 -left-6 w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl"
-                    animate={{ scale: [1.2, 1, 1.2] }}
-                    transition={{ duration: 6, repeat: Infinity }}
-                  />
+                  <div className="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400/20 rounded-full blur-xl"></div>
+                  <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-cyan-400/20 rounded-full blur-xl"></div>
                 </div>
               </div>
             </div>
@@ -204,41 +174,35 @@ export default function Home() {
         </AnimatedSection>
 
         {/* Services Section */}
-        <section
-          id="layanan"
-          className="py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden"
-        >
+        <section id="layanan" className="py-12 lg:py-16 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
           {/* Background */}
           <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute top-0 left-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
           </div>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <AnimatedSection className="text-center mb-16">
-              <div className="inline-flex items-center space-x-2 bg-white rounded-2xl px-6 py-3 shadow-2xl border border-gray-100 mb-6">
-                <span className="text-sm font-black text-cyan-600">
-                  LAYANAN UNGGULAN
-                </span>
+          <div className="container mx-auto px-4 sm:px-6 relative z-10">
+            <AnimatedSection className="text-center mb-12">
+              <div className="inline-flex items-center space-x-2 bg-white rounded-xl px-4 py-2 shadow-md border border-gray-100 mb-4">
+                <span className="text-sm font-black text-cyan-600">LAYANAN UNGGULAN</span>
               </div>
-
-              <h2 className="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 mb-4">
-                Layanan Profesional
+              
+              <h2 className="text-2xl lg:text-3xl xl:text-4xl font-black text-gray-900 mb-3">
+                Layanan LKPP
                 <span className="block bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-                  Untuk Kebutuhan Anda
+                  Untuk Instansi Pemerintah
                 </span>
               </h2>
-
-              <p className="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto">
-                Berbagai layanan hukum profesional yang komprehensif untuk
-                mendukung kelancaran proses Pengadaan Barang dan Jasa dengan
-                standar tertinggi
+              
+              <p className="text-base lg:text-lg text-gray-600 max-w-2xl mx-auto">
+                Berbagai layanan hukum profesional yang komprehensif untuk mendukung 
+                kelancaran proses pengadaan barang/jasa pemerintah
               </p>
             </AnimatedSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
               {services.map((service, index) => (
-                <ServiceCardWithLink
+                <ModernServiceCard
                   key={index}
                   title={service.title}
                   description={service.description}
@@ -252,112 +216,88 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section
-          id="kontak"
-          className="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 relative overflow-hidden"
-        >
-          {/* Animated Background */}
+        <section id="kontak" className="py-12 lg:py-16 bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 relative overflow-hidden">
+          {/* Background */}
           <div className="absolute inset-0">
-            <motion.div
-              className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"
-              animate={{
-                x: [0, 100, 0],
-                y: [0, -50, 0],
-              }}
-              transition={{ duration: 8, repeat: Infinity }}
-            />
-            <motion.div
-              className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
-              animate={{
-                x: [0, -100, 0],
-                y: [0, 50, 0],
-              }}
-              transition={{ duration: 10, repeat: Infinity }}
-            />
+            <div className="absolute top-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
           </div>
-
-          {/* Grid Pattern */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
-
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="container mx-auto px-4 sm:px-6 relative z-10">
             <AnimatedSection className="text-center">
-              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-lg rounded-2xl px-6 py-3 border border-white/20 mb-6">
-                <span className="text-sm font-black text-white">
-                  SIAP MEMBANTU ANDA
-                </span>
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20 mb-4">
+                <span className="text-sm font-black text-white">SIAP MEMBANTU</span>
               </div>
-
-              <h2 className="text-3xl lg:text-4xl xl:text-5xl font-black text-white mb-6">
+              
+              <h2 className="text-2xl lg:text-3xl xl:text-4xl font-black text-white mb-4">
                 Butuh Bantuan
                 <span className="block bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
                   Hukum PBJ?
                 </span>
               </h2>
-
-              <p className="text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-                Tim ahli hukum kami siap membantu menyelesaikan permasalahan
-                hukum dalam pengadaan barang dan jasa dengan solusi yang
-                profesional, cepat, dan terpercaya.
+              
+              <p className="text-base lg:text-lg text-gray-300 max-w-2xl mx-auto mb-6 leading-relaxed">
+                Tim ahli hukum LKPP siap membantu menyelesaikan permasalahan 
+                hukum dalam pengadaan barang/jasa pemerintah dengan solusi profesional.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8 text-white">
+              <ModernCTA />
+
+              {/* Contact Info */}
+              <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mt-6 text-white">
                 {[
-                  { icon: Phone, text: "(021) 1234-5678" },
-                  { icon: Mail, text: "hukum-pbj@instansi.go.id" },
-                  { icon: Users, text: "Jakarta, Indonesia" },
+                  { icon: Phone, text: '(021) 5790-2323' },
+                  { icon: Mail, text: 'layanan@lkpp.go.id' },
+                  { icon: MapPin, text: 'Jakarta, Indonesia' }
                 ].map((item, index) => (
                   <motion.div
                     key={item.text}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/20"
+                    className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2 border border-white/20"
                   >
-                    <item.icon className="w-4 h-4" />
-                    <span className="font-semibold text-sm">{item.text}</span>
+                    <item.icon className="w-3 h-3" />
+                    <span className="font-medium text-xs sm:text-sm">{item.text}</span>
                   </motion.div>
                 ))}
               </div>
-
-              <ModernCTA />
             </AnimatedSection>
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12 lg:py-16 border-t border-slate-800">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <footer className="bg-slate-900 text-white py-8 lg:py-12 border-t border-slate-800">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {/* Brand */}
             <div className="col-span-1 lg:col-span-2">
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center">
-                  <Award className="w-6 h-6 text-white" />
+              <div className="flex items-center space-x-2 mb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
+                  <Award className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black">BAGIAN HUKUM PBJ</h2>
-                  <p className="text-sm text-gray-400">
-                    Pengadaan Barang dan Jasa
-                  </p>
+                  <h2 className="text-lg font-black">LKPP</h2>
+                  <p className="text-xs text-gray-400">Layanan Hukum PBJ</p>
                 </div>
               </div>
               <p className="text-gray-400 max-w-md text-sm leading-relaxed">
-                Memberikan layanan hukum yang profesional dan terpercaya dalam
-                mendukung kegiatan Pengadaan Barang dan Jasa yang transparan,
+                Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah menyediakan 
+                layanan hukum profesional untuk mendukung pengadaan yang transparan, 
                 akuntabel, dan sesuai regulasi.
               </p>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h3 className="font-black text-lg mb-4">NAVIGASI</h3>
-              <ul className="space-y-3">
-                {["Beranda", "Layanan", "Tentang", "Kontak"].map((item) => (
+              <h3 className="font-black text-base mb-3">NAVIGASI</h3>
+              <ul className="space-y-2">
+                {['Beranda', 'Layanan', 'Tentang', 'Kontak'].map((item) => (
                   <li key={item}>
                     <a
                       href={`#${item.toLowerCase()}`}
-                      className="text-gray-400 hover:text-white transition-colors text-sm font-medium hover:translate-x-1 transition-transform duration-300 block"
+                      className="text-gray-400 hover:text-white transition-colors text-sm font-medium block py-1"
                     >
                       {item}
                     </a>
@@ -368,26 +308,25 @@ export default function Home() {
 
             {/* Contact */}
             <div>
-              <h3 className="font-black text-lg mb-4">KONTAK</h3>
-              <div className="space-y-3 text-gray-400 text-sm">
-                <p>Gedung Kantor Pusat</p>
-                <p>Jl. Contoh Alamat No. 123</p>
-                <p>Jakarta, Indonesia 12345</p>
-                <p>Email: hukum-pbj@instansi.go.id</p>
-                <p>Telp: (021) 1234-5678</p>
+              <h3 className="font-black text-base mb-3">KONTAK</h3>
+              <div className="space-y-2 text-gray-400 text-sm">
+                <p>Gedung LKPP</p>
+                <p>Jl. Medan Merdeka Selatan No. 17</p>
+                <p>Jakarta Pusat 10110</p>
+                <p>Email: layanan@lkpp.go.id</p>
+                <p>Telp: (021) 5790-2323</p>
               </div>
             </div>
           </div>
 
           {/* Bottom */}
-          <div className="border-t border-slate-800 mt-8 lg:mt-12 pt-8 lg:pt-12 text-center">
-            <p className="text-gray-400 text-sm">
-              © {new Date().getFullYear()} Bagian Permasalahan Hukum PBJ. All
-              rights reserved.
+          <div className="border-t border-slate-800 mt-6 pt-6 text-center">
+            <p className="text-gray-400 text-xs">
+              © {new Date().getFullYear()} Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah (LKPP). All rights reserved.
             </p>
           </div>
         </div>
       </footer>
     </div>
-  );
+  )
 }
